@@ -1,13 +1,10 @@
--- ==========================================================
+
 -- 1. DATABASE CREATION
--- ==========================================================
 CREATE DATABASE IF NOT EXISTS naijamart_db;
 USE naijamart_db;
 
 
--- ==========================================================
 -- 2. TABLE CREATION
--- ==========================================================
 CREATE TABLE IF NOT EXISTS products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
@@ -18,13 +15,10 @@ CREATE TABLE IF NOT EXISTS products (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Verify table structure (Useful for your submission screenshot)
 DESCRIBE products;
 
 
--- ==========================================================
--- 3. INSERT RECORDS (10 Realistic Nigerian Market Products)
--- ==========================================================
+-- 3. INSERT RECORDS 
 INSERT INTO products (name, description, category, price, quantity) VALUES
 ('Mama Gold Rice (50kg)', 'Premium Nigerian parboiled long-grain rice, stone-free.', 'Grains & Staples', 78000.00, 15),
 ('Indomie Instant Noodles (Carton)', 'Super Pack chicken flavor instant noodles (40 packs per carton).', 'Groceries', 11500.00, 25),
@@ -37,10 +31,7 @@ INSERT INTO products (name, description, category, price, quantity) VALUES
 ('Golden Penny Semovita (5kg)', 'Smooth, easy-to-prepare Nigerian swallow flour.', 'Grains & Staples', 7500.00, 12),
 ('Minimie Chin Chin (Family Pack)', 'Crunchy, bite-sized Nigerian fried flour snack (450g).', 'Snacks', 1500.00, 5);
 
-
--- ==========================================================
 -- 4. RETRIEVE RECORDS (SELECT)
--- ==========================================================
 
 -- 4.1 Retrieve all products
 SELECT * FROM products;
@@ -60,10 +51,7 @@ WHERE price > 5000.00;
 SELECT * FROM products 
 WHERE quantity < 10;
 
-
--- ==========================================================
 -- 5. SORTING AND LIMITING RECORDS (ORDER BY & LIMIT)
--- ==========================================================
 
 -- 5.1 Display products alphabetically by name (A to Z)
 SELECT * FROM products 
@@ -84,9 +72,8 @@ ORDER BY quantity DESC
 LIMIT 3;
 
 
--- ==========================================================
 -- 6. UPDATE RECORDS (UPDATE)
--- ==========================================================
+
 
 -- 6.1 Update the price of a particular product (e.g., Mama Gold Rice)
 UPDATE products 
@@ -107,9 +94,7 @@ WHERE id = 2;
 SELECT id, name, category, price, quantity FROM products WHERE id IN (1, 2, 10);
 
 
--- ==========================================================
 -- 7. DELETE RECORDS (DELETE)
--- ==========================================================
 
 -- 7.1 Delete a particular product using its ID (e.g., Deleting ID 8 - Hypo Bleach)
 DELETE FROM products 
